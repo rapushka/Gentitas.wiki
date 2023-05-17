@@ -83,7 +83,9 @@ public abstract class EntityBehaviourBase : MonoBehaviour
 It is also planned to have a button in `CustomInspector` for `GameEntityBehaviour`, which will call the `CollectAuthoringsFromGameObject()` method
 <br>
 TOOD: `CustomInspector` for `GameEntityBehaviour`
+
 ---
+
 And the registration of components is not in the Start method specifically to call them explicitly in the corresponding system. And also it will help to avoid problems with the order of method calls of game objects
 
 ```csharp
