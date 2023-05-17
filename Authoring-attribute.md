@@ -8,6 +8,11 @@ Example: for component
 ```csharp
 [Game] [Authority] public sealed class  HealthComponent : IComponent { public int Value; }
 ```
+
+TODO: `RegisterStrategy` enum:
+- Initialize – simple method, that must be called in `RegisterEntityBehavioursSystem` (by default)
+- OnStart – just register all on start
+
 <br>
 will be generated:
 
