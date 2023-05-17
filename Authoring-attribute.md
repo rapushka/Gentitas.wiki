@@ -49,7 +49,7 @@ public class GameEntityBehaviour : EntityBehaviourBase
 		var actualAuthorities = GetComponents<GameAuthority>();
 		if (actualAuthorities.Count != _authorities.Count)
 		{
-			Debug.LogError("Not all authorings are added to the entity");
+			Debug.LogError("Not all authorings are added to the entity!");
 		}
 	}
 #endif
@@ -61,7 +61,6 @@ public class GameEntityBehaviour : EntityBehaviourBase
 		{
 			authority.Authorize(ref Entity);
 		}
-		return Entity;
 	}
 
 	public override void CollectAuthoringsFromGameObject()
