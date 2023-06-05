@@ -1,4 +1,7 @@
 **Generates** – `MonoBehaviour` for component marked with the `[Behaviour]` attribute
+Final result will looks like this:
+![image](https://github.com/rapushka/Gentitas/assets/73071447/2a8aaee2-147b-418e-91c8-532d3d8cb78d)
+
 <br>
 A very basic generator. Even the [base tutorial](https://github.com/sschmid/Entitas/wiki/Custom-Code-Generator-Tutorial) deals with a similar generator
 
