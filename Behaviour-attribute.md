@@ -1,4 +1,4 @@
-**Generates** – `MonoBehaviour` for component
+**Generates** – `MonoBehaviour` for component marked with the `[Behaviour]` attribute
 <br>
 A very basic generator. Even the [base tutorial](https://github.com/sschmid/Entitas/wiki/Custom-Code-Generator-Tutorial) deals with a similar generator
 
