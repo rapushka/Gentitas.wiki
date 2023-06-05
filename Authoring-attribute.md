@@ -1,30 +1,37 @@
 **Generates** – `MonoBehaviour` for component
 <br>
-A very basic generator. Even the [tutorial](https://github.com/sschmid/Entitas/wiki/Custom-Code-Generator-Tutorial) deals with a similar generator
+A very basic generator. Even the [base tutorial](https://github.com/sschmid/Entitas/wiki/Custom-Code-Generator-Tutorial) deals with a similar generator
 
 <br>
-Example: for component
+Example: for components
 
 ```csharp
-[Game] [Authority] public sealed class  HealthComponent : IComponent { public int Value; }
+[Game] [Behaviour] public sealed class HealthComponent : IComponent { public int Value; }
+[Game] [Behaviour] public sealed class PlayerComponent : IComponent { }
 ```
 
-TODO: `RegisterStrategy` enum:
-- Initialize – simple method, that must be called in `RegisterEntityBehavioursSystem` (by default)
-- OnStart – just register all on start
-
 <br>
-will be generated:
+will be generated accordingly:
 
 ```csharp
 [RequireComponent(typeof(GameEntityBehaviour))]
-public class HealthAuthority : GameAuthority
+public class HealthComponentBehaviour : GameComponentBehaviourBase
 {
 	[SerializeField] private int _value;
 
-	public override void Authorize(ref GameEntity entity)
+	public override void AddToEntity(ref GameEntity entity)
 	{
 		entity.AddHealth(_value);
+	}
+}
+```
+```csharp
+[RequireComponent(typeof(GameEntityBehaviour))]
+public class PlayerComponentBehaviour : GameComponentBehaviourBase
+{
+	public override void AddToEntity(ref GameEntity entity)
+	{
+		entity.isPlayer = true;
 	}
 }
 ```
@@ -32,7 +39,7 @@ public class HealthAuthority : GameAuthority
 And also, for context will be generated:
 
 ```csharp
-public abstract class GameAuthority : MonoBehaviour
+public abstract class GameComponentBehaviourBase : MonoBehaviour
 {
 	public abstract void Authorize(ref GameEntity entity);
 }
@@ -113,3 +120,10 @@ public sealed class RegisterEntityBehavioursSystem : IInitializeSystem
 ```
 
 TODO: `AuthoringsService`
+
+<br>
+TODO: `RegisterStrategy` enum:
+- Initialize – simple method, that must be called in `InitializeEntityBehavioursSystem` (by default)
+- OnStart – just register all in Unity's `Start()` method
+
+TODO: if component in multiple contexts – add prefix with context name
