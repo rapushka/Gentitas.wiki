@@ -1,5 +1,7 @@
 **Generates** – `MonoBehaviour` for component marked with the `[Behaviour]` attribute
+<br>
 Final result will looks like this:
+<br>
 ![image](https://github.com/rapushka/Gentitas/assets/73071447/2a8aaee2-147b-418e-91c8-532d3d8cb78d)
 
 <br>
