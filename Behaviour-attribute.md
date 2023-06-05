@@ -46,7 +46,7 @@ public class PlayerComponentBehaviour : GameComponentBehaviourBase
 }
 ```
 <br>
-And also, for context will be generated:
+And also, for context will be generated a few base classes:
 
 ```csharp
 public abstract class GameComponentBehaviourBase : MonoBehaviour
@@ -102,7 +102,7 @@ public abstract class EntityBehaviourBase : MonoBehaviour
 }
 ```
 
-<br>
+
 🔴 TODO: a button in `CustomInspector` for `GameEntityBehaviour`, which will call the `CollectComponentsFromGameObject()` method
 
 ---
@@ -131,7 +131,6 @@ public sealed class RegisterEntityBehavioursSystem : IInitializeSystem
 
 🔴 TODO: `BehavioursService`
 
-<br>
 🔴 TODO: `RegisterStrategy` enum:
 - Initialize – simple method, that must be called in `InitializeEntityBehavioursSystem` (by default)
 - OnStart – just register all in Unity's `Start()` method
