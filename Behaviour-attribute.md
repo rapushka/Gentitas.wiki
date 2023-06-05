@@ -64,14 +64,14 @@ and:
 public class GameEntityBehaviour : EntityBehaviourBase
 {
 	[SerializeField] private GameComponentBehaviourBase[] _componentBehaviours;
+	private GameEntity _entity;
 
-	public GameEntity Entity { get; private set; }
-
+	public GameEntity Entity => _entity;
 #if DEBUG
 	private void Awake()
 	{
 		var actualComponentBehaviours = GetComponents<GameComponentBehaviourBase>();
-		if (actualComponentBehaviours.Count != _componentBehaviours.Count)
+		if (actualComponentBehaviours.Length != _componentBehaviours.Length)
 		{
 			Debug.LogError("Not all component behaviours are added to the entity!");
 		}
@@ -80,10 +80,10 @@ public class GameEntityBehaviour : EntityBehaviourBase
 
 	public override void Register()
 	{
-		Entity = Contexts.sharedInstance.game.CreateEntity();
+		_entity = Contexts.sharedInstance.game.CreateEntity();
 		foreach (var component in _componentBehaviours)
 		{
-			component.AddToEntity(ref Entity);
+			component.AddToEntity(ref _entity);
 		}
 	}
 
