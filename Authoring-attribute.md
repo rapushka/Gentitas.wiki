@@ -23,6 +23,11 @@ public class HealthComponentBehaviour : GameComponentBehaviourBase
 	{
 		entity.AddHealth(_value);
 	}
+
+	public override void RemoveFromEntity(ref GameEntity entity)
+	{
+		entity.RemoveHealth();
+	}
 }
 ```
 ```csharp
@@ -33,6 +38,11 @@ public class PlayerComponentBehaviour : GameComponentBehaviourBase
 	{
 		entity.isPlayer = true;
 	}
+
+	public override void RemoveFromEntity(ref GameEntity entity)
+	{
+		entity.isPlayer = false;
+	}
 }
 ```
 <br>
@@ -41,7 +51,9 @@ And also, for context will be generated:
 ```csharp
 public abstract class GameComponentBehaviourBase : MonoBehaviour
 {
-	public abstract void Authorize(ref GameEntity entity);
+	public abstract void AddToEntity(ref GameEntity entity);
+
+	public abstract void RemoveFromEntity(ref GameEntity entity);
 }
 ```
 
@@ -51,17 +63,17 @@ and:
 ```csharp
 public class GameEntityBehaviour : EntityBehaviourBase
 {
-	[SerializeField] private GameAuthority[] _authorities;
+	[SerializeField] private GameComponentBehaviourBase[] _componentBehaviours;
 
 	public GameEntity Entity { get; private set; }
 
 #if DEBUG
 	private void Awake()
 	{
-		var actualAuthorities = GetComponents<GameAuthority>();
-		if (actualAuthorities.Count != _authorities.Count)
+		var actualComponentBehaviours = GetComponents<GameComponentBehaviourBase>();
+		if (actualComponentBehaviours.Count != _componentBehaviours.Count)
 		{
-			Debug.LogError("Not all authorings are added to the entity!");
+			Debug.LogError("Not all component behaviours are added to the entity!");
 		}
 	}
 #endif
@@ -69,15 +81,15 @@ public class GameEntityBehaviour : EntityBehaviourBase
 	public override void Register()
 	{
 		Entity = Contexts.sharedInstance.game.CreateEntity();
-		foreach (var authority in _authorities)
+		foreach (var component in _componentBehaviours)
 		{
-			authority.Authorize(ref Entity);
+			component.AddToEntity(ref Entity);
 		}
 	}
 
-	public override void CollectAuthoringsFromGameObject()
+	public override void CollectComponentsFromGameObject()
 	{
-		_authorities = GetComponents<GameAuthority>();
+		_componentBehaviours = GetComponents<GameComponentBehaviourBase>();
 	}
 }
 ```
@@ -86,14 +98,12 @@ public class GameEntityBehaviour : EntityBehaviourBase
 public abstract class EntityBehaviourBase : MonoBehaviour
 {
 	public abstract void Register();
-	public abstract void CollectAuthoringsFromGameObject();
+	public abstract void CollectComponentsFromGameObject();
 }
 ```
 
 <br>
-It is also planned to have a button in `CustomInspector` for `GameEntityBehaviour`, which will call the `CollectAuthoringsFromGameObject()` method
-<br>
-TOOD: `CustomInspector` for `GameEntityBehaviour`
+🔴 TODO: a button in `CustomInspector` for `GameEntityBehaviour`, which will call the `CollectComponentsFromGameObject()` method
 
 ---
 
@@ -111,7 +121,7 @@ public sealed class RegisterEntityBehavioursSystem : IInitializeSystem
 
 	public void Initialize()
 	{
-		foreach (var behaviour in _contexts.services.AuthoringsService.GetAllAuthorings())
+		foreach (var behaviour in _contexts.services.BehavioursService.AllBehaviours)
 		{
 			behaviour.Register();
 		}
@@ -119,11 +129,13 @@ public sealed class RegisterEntityBehavioursSystem : IInitializeSystem
 }
 ```
 
-TODO: `AuthoringsService`
+🔴 TODO: `BehavioursService`
 
 <br>
-TODO: `RegisterStrategy` enum:
+🔴 TODO: `RegisterStrategy` enum:
 - Initialize – simple method, that must be called in `InitializeEntityBehavioursSystem` (by default)
 - OnStart – just register all in Unity's `Start()` method
 
-TODO: if component in multiple contexts – add prefix with context name
+🔴 TODO: if component in multiple contexts – add prefix with context name
+
+🔴 TODO: I have no idea what method `RemoveFromEntity()` can be used for yet, but let it be
