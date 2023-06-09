@@ -149,7 +149,7 @@ TODO: Add derived class, that will self-initialize on start (mb instead of check
 ```csharp
 public class InitializeGameEntityOnStartBehaviour : GameEntityBehaviour
 {
-	private void Start() => entityBehaviour.Initialize(Contexts.sharedInstance);
+	private void Start() => Initialize(Contexts.sharedInstance);
 }
 
 ```
