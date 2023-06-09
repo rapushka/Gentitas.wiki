@@ -143,3 +143,13 @@ public sealed class RegisterEntityBehavioursSystem : IInitializeSystem
 🔴 TODO: if component in multiple contexts – add prefix with context name
 
 🔴 TODO: I have no idea what method `RemoveFromEntity()` can be used for yet, but let it be
+
+TODO: Add derived class, that will self-initialize on start (mb instead of checkbox)
+
+```csharp
+public class InitializeGameEntityOnStartBehaviour : GameEntityBehaviour
+{
+	private void Start() => entityBehaviour.Initialize(Contexts.sharedInstance);
+}
+
+```
