@@ -136,15 +136,15 @@ public sealed class RegisterEntityBehavioursSystem : IInitializeSystem
 
 🔴 TODO: `BehavioursService`
 
-🔴 TODO: `RegisterStrategy` enum:
-- Initialize – simple method, that must be called in `InitializeEntityBehavioursSystem` (by default)
-- OnStart – just register all in Unity's `Start()` method
-
 🔴 TODO: if component in multiple contexts – add prefix with context name
 
 🔴 TODO: I have no idea what method `RemoveFromEntity()` can be used for yet, but let it be
 
-TODO: Add derived class, that will self-initialize on start (mb instead of checkbox)
+🔴 TODO: `RegisterStrategy` enum:
+- Initialize – simple method, that must be called in `InitializeEntityBehavioursSystem` (by default)
+- OnStart – just register all in Unity's `Start()` method
+
+🔴 TODO: Add derived class, that will self-initialize on start (mb instead of RegisterStrategy enum)
 
 ```csharp
 public class InitializeGameEntityOnStartBehaviour : GameEntityBehaviour
