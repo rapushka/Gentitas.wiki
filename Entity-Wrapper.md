@@ -56,7 +56,7 @@ playerEntity.isPlayer = true;
 
 also usage
 ```c#
-foreach (var entityWrapper in entites.Select.Wrap())
+foreach (var entityWrapper in entites.Wrap())
 {
 	entityWrapper.Health -= 10;
 }
