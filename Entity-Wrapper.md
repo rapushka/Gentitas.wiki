@@ -30,6 +30,15 @@ public partial class GameEntity
 }
 ```
 
+and maybe:
+```C#
+public static class WrapExtension
+{
+	public static IEnumerable<GameEntityWrapper> Wrap(this IEnumerable<GameEntity> @this)
+		=> @this.Select((e) => e.Wrap());
+}
+```
+
 usage:
 ```csharp
 var playerEntity = new GameEntityWrapper
@@ -47,7 +56,7 @@ playerEntity.isPlayer = true;
 
 also usage
 ```c#
-foreach (var entityWrapper in entites.Select((e) => e.Wrap()))
+foreach (var entityWrapper in entites.Select.Wrap())
 {
 	entityWrapper.Health -= 10;
 }
