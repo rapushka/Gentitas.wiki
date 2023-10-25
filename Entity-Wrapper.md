@@ -1,13 +1,14 @@
-I love initialization syntax too much
+> I love initialization syntax too much
 
-in:
+For the components:
 ```csharp
 [Game] public sealed class HealthComponent : IComponent { public int Value; }
 
 [Game] public sealed class PlayerComponent : IComponent { }
 ```
+> i.e for all components
 
-out:
+Will be generated code:
 ```csharp
 public class GameEntityWrapper
 {
@@ -39,7 +40,9 @@ public static class WrapExtension
 }
 ```
 
-usage:
+# Usage
+## Initialization
+
 ```csharp
 var playerEntity = new GameEntityWrapper
 {
@@ -54,10 +57,19 @@ playerEntity.AddHealth(100);
 playerEntity.isPlayer = true;
 ```
 
-also usage
+## Fields edit
 ```c#
 foreach (var entityWrapper in entites.Wrap())
 {
 	entityWrapper.Health -= 10;
+}
+```
+- [ ] 🔴 TODO: check if properties allow  `-=` syntax
+
+instead of:
+```c#
+foreach (var entity in entites)
+{
+	entity.ReplaceHealth(entity.health.Value - 10);
 }
 ```
