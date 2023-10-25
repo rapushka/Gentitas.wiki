@@ -5,18 +5,22 @@ Final result will looks like this:
 ![image](https://github.com/rapushka/Gentitas/assets/73071447/2a8aaee2-147b-418e-91c8-532d3d8cb78d)
 
 <br>
-A very basic generator. Even the [base tutorial](https://github.com/sschmid/Entitas/wiki/Custom-Code-Generator-Tutorial) deals with a similar generator
 
+A very basic generator. Even the [base tutorial](https://github.com/sschmid/Entitas/wiki/Custom-Code-Generator-Tutorial) deals with a similar generator
 <br>
-Example: for components
+<br>
+
+# Example: 
+for the components:
 
 ```csharp
 [Game] [Behaviour] public sealed class HealthComponent : IComponent { public int Value; }
+
 [Game] [Behaviour] public sealed class PlayerComponent : IComponent { }
 ```
 
 <br>
-will be generated accordingly:
+will be generated code:
 
 ```csharp
 [RequireComponent(typeof(GameEntityBehaviour))]
@@ -145,7 +149,7 @@ public sealed class RegisterEntityBehavioursSystem : IInitializeSystem
 - OnStart – just register all in Unity's `Start()` method
 
 🔴 TODO: Add derived class, that will self-initialize on start (mb instead of RegisterStrategy enum)
-
+- upd: this can be implemented without separate generator (surprising)
 ```csharp
 public class InitializeGameEntityOnStartBehaviour : GameEntityBehaviour
 {
